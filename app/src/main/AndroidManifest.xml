@@ -5,7 +5,7 @@
 
     <application
         android:allowBackup="true"
-        android:label="Winning Product Finder"
+        android:label="AI COMMERCE"
         android:theme="@android:style/Theme.Material.NoActionBar"
         android:usesCleartextTraffic="true">
 
