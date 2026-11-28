@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "297219262042",
+    "project_id": "ai-commerce-2ab76",
+    "storage_bucket": "ai-commerce-2ab76.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:297219262042:android:bd8f0e4de0e90d1d22ba63",
+        "android_client_info": {
+          "package_name": "com.winningproductfinder"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAC8Kv5kd9QwVPF2ziIHHtGxahQZTtFkbQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
