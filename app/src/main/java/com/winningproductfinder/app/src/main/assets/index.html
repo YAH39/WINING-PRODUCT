@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winning Product Finder Morocco</title>
+<style>
+:root {
+  --bg:#090d18;--panel:#111827;--panel2:#172235;
+  --text:#f4f7ff;--muted:#8c9bb2;--green:#20d69a;
+  --blue:#5688ff;--border:#263247;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif}
+header{padding:22px 5%;border-bottom:1px solid var(--border);
+display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;font-weight:bold}
+.logo span{color:var(--green)}
+.status{color:var(--green);font-size:12px}
+.container{max-width:1200px;margin:auto;padding:28px 5%}
+h1{font-size:30px;margin-bottom:8px}
+.subtitle{color:var(--muted);margin-bottom:28px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card{background:var(--panel);border:1px solid var(--border);
+border-radius:14px;padding:20px;margin-bottom:18px}
+.stat-label{color:var(--muted);font-size:13px}
+.stat-value{font-size:27px;font-weight:bold;margin-top:12px}
+.green{color:var(--green)}
+.blue{color:var(--blue)}
+.section-title{font-size:19px;margin:28px 0 16px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+input,select{background:var(--panel);color:white;
+border:1px solid var(--border);padding:13px;border-radius:9px;
+outline:none}
+input{flex:1;min-width:180px}
+button{background:var(--green);color:#06140f;border:0;
+padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
+button.secondary{background:var(--panel2);color:white;
+border:1px solid var(--border)}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.product{background:var(--panel);border:1px solid var(--border);
+border-radius:14px;padding:18px}
+.product-icon{font-size:38px;background:var(--panel2);
+border-radius:12px;padding:18px;text-align:center}
+.product h3{margin-bottom:8px}
+.meta{color:var(--muted);font-size:13px}
+.price{font-size:21px;font-weight:bold;margin:15px 0}
+.tag{display:inline-block;background:#153a32;color:var(--green);
+padding:6px 9px;border-radius:20px;font-size:11px}
+.score{color:var(--green);font-weight:bold}
+.actions{display:flex;gap:8px;margin-top:15px}
+.actions button{flex:1;font-size:12px;padding:10px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.calc label{font-size:13px;color:var(--muted)}
+.calc input{width:100%;margin-top:7px}
+.result{background:var(--panel2);padding:18px;
+border-radius:12px;margin-top:15px}
+footer{text-align:center;color:var(--muted);
+font-size:12px;padding:30px}
+.notice{font-size:12px;color:var(--muted);line-height:1.6}
+@media(max-width:800px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.products{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+.stats{grid-template-columns:1fr 1fr}
+h1{font-size:24px}
+.container{padding:20px 4%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">WINNING <span>PRODUCT</span></div>
+  <div class="status">● MOROCCO EDITION</div>
+</header>
+
+<main class="container">
+  <h1>Discover Winning Products 🚀</h1>
+  <p class="subtitle">Find products with potential in the Moroccan market.</p>
+
+  <div class="stats">
+    <div class="card">
+      <div class="stat-label">Products analyzed</div>
+      <div class="stat-value" id="count">6</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Average selling price</div>
+      <div class="stat-value">249 DH</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Top opportunity</div>
+      <div class="stat-value green">92/100</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Market</div>
+      <div class="stat-value blue">Morocco 🇲🇦</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Product Finder</h2>
+  <div class="toolbar">
+    <input id="search" placeholder="Search products..." oninput="render()">
+    <select id="category" onchange="render()">
+      <option value="all">All categories</option>
+      <option>Electronics</option>
+      <option>Beauty</option>
+      <option>Home</option>
+      <option>Fitness</option>
+    </select>
+    <button onclick="showFavorites()">♥ Favorites</button>
+  </div>
+
+  <div class="products" id="products"></div>
+
+  <h2 class="section-title">Profit Calculator 💰</h2>
+  <div class="card">
+    <div class="calc">
+      <label>Product cost (DH)
+        <input type="number" id="cost" value="80" oninput="calculate()">
+      </label>
+      <label>Selling price (DH)
+        <input type="number" id="selling" value="199" oninput="calculate()">
+      </label>
+      <label>Delivery cost (DH)
+        <input type="number" id="delivery" value="30" oninput="calculate()">
+      </label>
+      <label>Advertising cost (DH)
+        <input type="number" id="ads" value="20" oninput="calculate()">
+      </label>
+    </div>
+    <div class="result">
+      <div class="stat-label">Estimated profit per order</div>
+      <div class="stat-value green" id="profit">69 DH</div>
+      <p class="meta" id="margin">Profit margin: 34.7%</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Research Sources</h2>
+  <div class="card">
+    <p>📱 TikTok Trends</p>
+    <p>📘 Facebook Ads Library</p>
+    <p>📦 AliExpress</p>
+    <p>🛒 Amazon</p>
+    <p>🔎 Google Trends</p>
+    <p class="notice">Live data connections are not activated yet. These sources are listed for future integrations.</p>
+  </div>
+
+  <footer>
+    WINNING PRODUCT FINDER MOROCCO<br>
+    Demo version 1.0 · Built for Moroccan entrepreneurs 🇲🇦
+  </footer>
+</main>
+
+<script>
+const data = [
+ {name:"Smart Watch",cat:"Electronics",icon:"⌚",cost:100,price:249,score:92},
+ {name:"Mini Projector",cat:"Electronics",icon:"📽️",cost:280,price:499,score:88},
+ {name:"LED Room Lights",cat:"Home",icon:"💡",cost:35,price:119,score:85},
+ {name:"Beauty Organizer",cat:"Beauty",icon:"💄",cost:45,price:139,score:82},
+ {name:"Resistance Bands",cat:"Fitness",icon:"💪",cost:30,price:99,score:79},
+ {name:"Portable Blender",cat:"Home",icon:"🥤",cost:90,price:229,score:76}
+];
+
+let favorites=[];
+let favoritesOnly=false;
+
+function render(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const cat=document.getElementById("category").value;
+ const list=data.filter(p=>
+  p.name.toLowerCase().includes(query) &&
+  (cat==="all" || p.cat===cat) &&
+  (!favoritesOnly || favorites.includes(p.name))
+ );
+ document.getElementById("products").innerHTML=list.map(p=>`
+  <div class="product">
+   <div class="product-icon">${p.icon}</div>
+   <h3>${p.name}</h3>
+   <div class="meta">${p.cat} · Demo product</div>
+   <div class="price">${p.price} DH</div>
+   <div class="meta">Estimated cost: ${p.cost} DH</div>
+   <p>Opportunity score: <span class="score">${p.score}/100</span></p>
+   <span class="tag">Demo data</span>
+   <div class="actions">
+    <button onclick="useProduct('${p.name}')">Calculate</button>
+    <button class="secondary" onclick="favorite('${p.name}')">
+     ${favorites.includes(p.name)?"♥ Saved":"♡ Save"}
+    </button>
+   </div>
+  </div>
+ `).join("");
+}
+function favorite(name){
+ if(favorites.includes(name)){
+  favorites=favorites.filter(x=>x!==name);
+ }else{favorites.push(name)}
+ render();
+}
+function showFavorites(){
+ favoritesOnly=!favoritesOnly;
+ render();
+}
+function useProduct(name){
+ const p=data.find(x=>x.name===name);
+ document.getElementById("cost").value=p.cost;
+ document.getElementById("selling").value=p.price;
+ calculate();
+ document.getElementById("cost").scrollIntoView({behavior:"smooth"});
+}
+function calculate(){
+ const cost=Number(document.getElementById("cost").value)||0;
+ const selling=Number(document.getElementById("selling").value)||0;
+ const delivery=Number(document.getElementById("delivery").value)||0;
+ const ads=Number(document.getElementById("ads").value)||0;
+ const profit=selling-cost-delivery-ads;
+ const margin=selling>0?(profit/selling*100):0;
+ document.getElementById("profit").textContent=profit+" DH";
+ document.getElementById("margin").textContent=
+  "Profit margin: "+margin.toFixed(1)+"%";
+}
+render();
+calculate();
+</script>
+</body>
+</html>
