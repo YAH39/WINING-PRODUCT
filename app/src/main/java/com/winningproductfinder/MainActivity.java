@@ -175,15 +175,24 @@ public class MainActivity extends Activity {
 
                             sendResult(
                                     requestId,
-                                    "وقع مشكل فالاتصال بالذكاء الاصطناعي. حاول مرة أخرى.",
-                                    true,
-                                    "{}"
-                            );
-                        }
-                    },
-                    mainExecutor
-            );
-        }
+                                  @Override
+public void onFailure(Throwable error) {
+
+    Log.e(TAG, "Gemini connection error", error);
+
+    String errorMessage = error.getMessage();
+
+    if (errorMessage == null || errorMessage.isEmpty()) {
+        errorMessage = error.getClass().getSimpleName();
+    }
+
+    sendResult(
+            requestId,
+            "تفاصيل الخطأ: " + errorMessage,
+            true,
+            "{}"
+    );
+}
 
         @JavascriptInterface
         public void openSource(String url) {
