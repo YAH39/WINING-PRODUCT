@@ -219,13 +219,12 @@ public class MainActivity extends Activity {
         JSONArray searchQueries = new JSONArray();
 
         try {
+List<Candidate> candidates = result.getCandidates();
 
-            Candidate[] candidates = result.getCandidates();
+if (candidates != null && !candidates.isEmpty()) {
 
-            if (candidates != null && candidates.length > 0) {
-
-                GroundingMetadata metadata =
-                        candidates[0].getGroundingMetadata();
+    GroundingMetadata metadata =
+            candidates.get(0).getGroundingMetadata();
 
                 if (metadata != null) {
 
