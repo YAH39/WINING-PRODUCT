@@ -111,14 +111,65 @@
       try { window.AndroidAI.ask(text,requestId); }
       catch(e){ bubble.textContent='وقع مشكل فالاتصال. عاود المحاولة.'; bubble.classList.add('error'); delete pending[requestId]; sendButton.disabled=false; }
     }
-    window.onAIResponse=function(requestId,answer,isError){
-      const item=pending[String(requestId)]; if(!item) return;
-      const response=answer || 'ما وصلني حتى جواب.';
-      item.bubble.textContent=(isError?'⚠️ ':'')+response; if(isError) item.bubble.classList.add('error');
-      const session=sessions.find(s=>s.id===item.chatId);
-      if(session){ session.messages.push({role:'bot',text:response,error:!!isError}); session.updatedAt=Date.now(); saveSessions(); renderHistory(); }
-      delete pending[String(requestId)]; sendButton.disabled=false; chatEl.scrollTop=chatEl.scrollHeight;
-    };
+   window.onAIResponse=function(requestId,answer,isError,groundingJson){
+  const item=pending[String(requestId)];
+  if(!item) return;
+
+  const response=answer || 'ما وصلني حتى جواب.';
+  item.bubble.textContent=(isError?'⚠️ ':'')+response;
+  if(isError) item.bubble.classList.add('error');
+
+  let data={};
+  try {
+    data=JSON.parse(groundingJson || '{}');
+  } catch(e) {}
+
+  const sources=Array.isArray(data.sources)?data.sources:[];
+  if(sources.length){
+    const box=document.createElement('div');
+    box.style.marginTop='12px';
+    box.style.paddingTop='10px';
+    box.style.borderTop='1px solid #493364';
+
+    const heading=document.createElement('strong');
+    heading.textContent='🔎 المصادر والروابط:';
+    box.appendChild(heading);
+
+    sources.forEach(source=>{
+      if(!source || !source.uri) return;
+      try {
+        const url=new URL(source.uri);
+        if(url.protocol!=='https:' && url.protocol!=='http:') return;
+
+        const link=document.createElement('a');
+        link.href=url.href;
+        link.textContent='🔗 '+(source.title || url.hostname);
+        link.target='_blank';
+        link.rel='noopener noreferrer';
+        link.style.display='block';
+        link.style.color='#c17aff';
+        link.style.marginTop='7px';
+        link.style.direction='ltr';
+        link.style.textAlign='left';
+        box.appendChild(link);
+      } catch(e) {}
+    });
+
+    item.bubble.appendChild(box);
+  }
+
+  const session=sessions.find(s=>s.id===item.chatId);
+  if(session){
+    session.messages.push({role:'bot',text:response,error:!!isError});
+    session.updatedAt=Date.now();
+    saveSessions();
+    renderHistory();
+  }
+
+  delete pending[String(requestId)];
+  sendButton.disabled=false;
+  chatEl.scrollTop=chatEl.scrollHeight;
+};
     function toggleMenu(){ document.body.classList.toggle('menu-open'); }
     function closeMenu(){ document.body.classList.remove('menu-open'); }
     function openModal(title,text,confirmAction){
