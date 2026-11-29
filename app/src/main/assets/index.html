@@ -1,194 +1,144 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI COMMERCE</title>
-
-<style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#0b1020;
-  color:#fff;
-  height:100vh;
-  display:flex;
-  flex-direction:column;
-}
-header{
-  padding:18px;
-  background:#111a30;
-  border-bottom:1px solid #26334d;
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-.logo{
-  width:42px;height:42px;border-radius:14px;
-  background:linear-gradient(135deg,#16c784,#087fbd);
-  display:grid;place-items:center;font-size:22px;
-}
-header h2{margin:0;font-size:19px}
-header small{color:#8fa3c7}
-#chat{
-  flex:1;overflow-y:auto;padding:18px;
-  display:flex;flex-direction:column;gap:14px;
-}
-#welcome{text-align:center;margin:auto 0}
-#welcome .big{font-size:48px}
-#welcome h1{font-size:25px;margin:12px 0}
-#welcome p{color:#9aabc9;line-height:1.8}
-.msg{
-  max-width:88%;padding:13px 16px;
-  border-radius:16px;line-height:1.8;
-  white-space:pre-wrap;overflow-wrap:anywhere;
-}
-.user{
-  align-self:flex-start;
-  background:#087fbd;border-bottom-right-radius:4px;
-}
-.bot{
-  align-self:flex-end;
-  background:#18243c;border:1px solid #293957;
-  border-bottom-left-radius:4px;
-}
-#prompts{
-  padding:0 14px 12px;
-  display:flex;gap:8px;overflow-x:auto;
-}
-#prompts button{
-  white-space:nowrap;background:#17243b;
-  border:1px solid #30415f;color:#dce8ff;
-  border-radius:20px;padding:10px 13px;
-}
-footer{
-  padding:12px;background:#111a30;
-  border-top:1px solid #26334d;
-}
-.input-wrap{
-  display:flex;gap:9px;align-items:center;
-  background:#1a2740;border:1px solid #354765;
-  border-radius:16px;padding:7px;
-}
-#question{
-  flex:1;min-width:0;background:transparent;
-  border:0;outline:0;color:white;
-  font-size:16px;padding:9px;
-}
-#question::placeholder{color:#91a1bd}
-.send{
-  border:0;border-radius:12px;
-  background:#10b981;color:#fff;
-  width:44px;height:44px;font-size:20px;
-}
-.send:disabled{opacity:.5}
-.note{text-align:center;color:#8292ae;font-size:11px;margin-top:9px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0815">
+  <title>AI COMMERCE</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b0815;--panel:#151126;--panel2:#1d1730;--line:#35264f;--text:#f7f2ff;--muted:#aaa0bd;--purple:#8b35ef;--purple2:#b65cff}
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Arabic",sans-serif}body{display:flex;overflow:hidden}button,input{font:inherit}button{cursor:pointer}
+    #sidebar{width:285px;max-width:86vw;height:100%;flex-shrink:0;display:flex;flex-direction:column;padding:17px 13px;background:linear-gradient(180deg,#17112a,#0e0b18);border-left:1px solid var(--line);z-index:30}
+    .brand{display:flex;align-items:center;gap:11px;padding:7px 8px 17px;border-bottom:1px solid var(--line)}.brand-mark{width:52px;height:52px;display:block;object-fit:contain;border-radius:16px;box-shadow:0 0 25px #8b35ef55;flex-shrink:0}.brand strong{display:block;font-size:16px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+    .new-chat{margin:17px 0 13px;padding:13px 14px;border:1px solid #914bdb;border-radius:13px;color:white;background:linear-gradient(110deg,#812ee0,#5420a6);font-weight:bold;text-align:right}.section-label{padding:8px 10px;color:#9388a9;font-size:11px;font-weight:bold}.chat-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:5px}.history-item{padding:11px 12px;border:1px solid transparent;border-radius:10px;background:transparent;color:#e8e0f5;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.history-item.active,.history-item:hover{background:#241b39;border-color:#44305e}.side-bottom{border-top:1px solid var(--line);padding-top:10px}.side-action{width:100%;padding:11px 10px;border:0;border-radius:9px;background:transparent;color:#dcd3eb;text-align:right}.side-action:hover{background:#241b39}.profile{display:flex;align-items:center;gap:10px;margin-top:9px;padding:10px;border:1px solid #3b2a57;border-radius:12px;background:#1c1630}.profile-mark{width:36px;height:36px;display:block;object-fit:contain;border-radius:10px;flex-shrink:0}.profile b{font-size:12px}.profile small{display:block;margin-top:3px;color:var(--muted);font-size:10px}
+    #main{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 0%,#281344 0%,#120d20 40%,#0b0815 78%)}header{height:62px;flex-shrink:0;display:flex;align-items:center;gap:11px;padding:0 14px;border-bottom:1px solid #302341;background:#0e0b19dd}.icon-btn{width:39px;height:39px;border:1px solid #44305e;border-radius:11px;background:#1b1530;color:white;font-size:18px}.header-title{font-size:15px;font-weight:bold}.header-title span{color:#c17aff}.spacer{flex:1}.status{padding:7px 10px;border:1px solid #553879;border-radius:25px;background:#211532;color:#dabbff;font-size:10px;font-weight:bold}
+    #chat{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:20px max(13px,calc((100% - 850px)/2));scroll-behavior:smooth}.welcome{margin:auto 0;text-align:center;padding:14px 5px}.welcome-mark{width:100px;height:100px;margin:0 auto 16px;display:block;object-fit:contain;border:1px solid #7040a4;border-radius:28px;box-shadow:0 0 38px #8735c944}.welcome h1{margin:16px 0 8px;font-size:24px}.welcome h1 span{color:#c17aff}.welcome p{max-width:470px;margin:0 auto;color:#bcb1ce;font-size:14px;line-height:1.9}.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:540px;margin:20px auto 0}.suggestions button{padding:12px 9px;border:1px solid #43305f;border-radius:13px;background:#1a142b;color:#f0e8fa;font-size:12px}.suggestions button:hover{border-color:#9b56e8;background:#261a3b}
+    .msg{max-width:min(88%,720px);padding:12px 15px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;font-size:14px}.msg.user{align-self:flex-start;border-bottom-right-radius:5px;background:linear-gradient(120deg,#7027c5,#4c208d)}.msg.bot{align-self:flex-end;border:1px solid #3b2b55;border-bottom-left-radius:5px;background:#191426}.msg.error{border-color:#8a3d4d;color:#ffd6dc}
+    .composer-area{padding:10px 12px max(11px,env(safe-area-inset-bottom));border-top:1px solid #302341;background:#0e0b19}.composer{max-width:850px;margin:auto;display:flex;align-items:center;gap:8px;padding:7px 8px 7px 11px;border:1px solid #493364;border-radius:16px;background:#1a142b}.composer input{flex:1;min-width:0;padding:10px 5px;border:0;outline:0;background:transparent;color:white;font-size:14px}.composer input::placeholder{color:#9489a7}.send{width:42px;height:42px;border:0;border-radius:12px;background:linear-gradient(135deg,#a346f3,#6d25c7);color:white;font-size:19px}.send:disabled{opacity:.5}.note{margin-top:7px;text-align:center;color:#777087;font-size:10px}
+    #shade{display:none;position:fixed;inset:0;z-index:20;background:#0009}#modal{display:none;position:fixed;inset:0;z-index:50;align-items:center;justify-content:center;padding:18px;background:#000b}.modal-card{width:min(420px,100%);padding:20px;border:1px solid #523873;border-radius:17px;background:#1a142b}.modal-card h3{margin:0 0 10px}.modal-card p{color:#c0b5d0;font-size:13px;line-height:1.8}.modal-buttons{display:flex;gap:8px;margin-top:16px}.modal-buttons button{flex:1;padding:10px;border:1px solid #50366f;border-radius:10px;background:#2a1e40;color:white}.modal-buttons .primary{background:#742acb}
+    @media(max-width:700px){#sidebar{position:fixed;right:0;top:0;bottom:0;transform:translateX(105%);transition:transform .22s ease;box-shadow:-12px 0 38px #0008}body.menu-open #sidebar{transform:translateX(0)}body.menu-open #shade{display:block}header{height:58px;padding:0 10px}.header-title{font-size:14px}.status{font-size:9px;padding:6px 8px}#chat{padding:15px 11px}.welcome-mark{width:88px;height:88px;font-size:41px}.welcome h1{font-size:21px}.msg{max-width:93%;font-size:13px}.suggestions{gap:7px}.suggestions button{padding:10px 6px;font-size:11px}.composer-area{padding-left:9px;padding-right:9px}}
+  </style>
 </head>
-
 <body>
-<header>
-  <div class="logo">🛍️</div>
-  <div>
-    <h2>AI COMMERCE</h2>
-    <small>مساعدك الذكي للتجارة الإلكترونية</small>
+  <div id="shade" onclick="closeMenu()"></div>
+  <aside id="sidebar">
+    <div class="brand"><img class="brand-mark" src="ai-commerce-logo.png" alt="AI COMMERCE"><div><strong>AI COMMERCE</strong><small>Smart Ideas • Big Profits</small></div></div>
+    <button class="new-chat" type="button" onclick="newChat()">＋ &nbsp; محادثة جديدة</button>
+    <div class="section-label">المحادثات السابقة</div>
+    <div id="history" class="chat-list"></div>
+    <div class="side-bottom">
+      <button class="side-action" type="button" onclick="showAbout()">ⓘ &nbsp; حول التطبيق</button>
+      <button class="side-action" type="button" onclick="showSettings()">⚙ &nbsp; الإعدادات</button>
+      <button class="side-action" type="button" onclick="confirmClearHistory()">⌫ &nbsp; مسح سجل المحادثات</button>
+      <div class="profile"><img class="profile-mark" src="ai-commerce-logo.png" alt="AI COMMERCE"><div><b>AI COMMERCE</b><small>المساعد الذكي ديالك</small></div></div>
+    </div>
+  </aside>
+
+  <div id="main">
+    <header><button class="icon-btn" type="button" onclick="toggleMenu()" aria-label="القائمة">☰</button><div class="header-title">AI <span>COMMERCE</span></div><div class="spacer"></div><div class="status">✦ AI ASSISTANT</div></header>
+    <main id="chat" aria-live="polite"></main>
+    <div class="composer-area">
+      <div class="composer"><input id="question" type="text" placeholder="كتب السؤال ديالك هنا..." autocomplete="off"><button id="sendButton" class="send" type="button" onclick="sendMessage()" aria-label="إرسال">➤</button></div>
+      <div class="note">AI COMMERCE • المساعد الذكي ديالك</div>
+    </div>
   </div>
-</header>
 
-<main id="chat">
-  <section id="welcome">
-    <div class="big">🤖</div>
-    <h1>مرحبا بك في AI COMMERCE</h1>
-    <p>سولني على المنتجات الرابحة، التجارة الإلكترونية،<br>
-    وكيفاش تبدا مشروعك وتطور المبيعات ديالك.</p>
-  </section>
-</main>
+  <div id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-card"><h3 id="modalTitle">AI COMMERCE</h3><p id="modalText"></p><div class="modal-buttons"><button type="button" onclick="closeModal()">إغلاق</button><button id="modalConfirm" class="primary" type="button" style="display:none">تأكيد</button></div></div></div>
 
-<div id="prompts">
-  <button onclick="quick('عطيني أفكار منتجات رابحة فالمغرب')">🔥 منتجات رابحة</button>
-  <button onclick="quick('كيفاش نبدا التجارة الإلكترونية؟')">🛒 كيفاش نبدا؟</button>
-  <button onclick="quick('شنو المنتجات المطلوبة دابا؟')">📈 منتجات مطلوبة</button>
-</div>
+  <script>
+    const chatEl = document.getElementById('chat');
+    const questionEl = document.getElementById('question');
+    const sendButton = document.getElementById('sendButton');
+    const historyEl = document.getElementById('history');
+    const STORAGE_KEY = 'ai_commerce_history_v1';
+    let sessions = [];
+    let activeId = null;
+    let requestCounter = 1;
+    const pending = {};
 
-<footer>
-  <div class="input-wrap">
-    <input id="question" type="text"
-      placeholder="كتب السؤال ديالك هنا..." autocomplete="off">
-    <button class="send" onclick="send()">➤</button>
-  </div>
-  <div class="note">AI COMMERCE • المساعد الذكي ديالك</div>
-</footer>
-
-<script>
-const chat = document.getElementById('chat');
-const question = document.getElementById('question');
-const sendButton = document.querySelector('.send');
-
-let nextId = 1;
-const pending = {};
-
-function quick(text){
-  question.value = text;
-  send();
-}
-
-function addMessage(text,type){
-  const div = document.createElement('div');
-  div.className = 'msg ' + type;
-  div.textContent = text;
-  chat.appendChild(div);
-  chat.scrollTop = chat.scrollHeight;
-  return div;
-}
-
-function send(){
-  const text = question.value.trim();
-  if(!text) return;
-
-  const welcome = document.getElementById('welcome');
-  const prompts = document.getElementById('prompts');
-
-  if(welcome) welcome.remove();
-  if(prompts) prompts.style.display = 'none';
-
-  addMessage(text,'user');
-  question.value = '';
-
-  if(!window.AndroidAI){
-    addMessage('الاتصال بالذكاء الاصطناعي غير متوفر. تأكد من تثبيت النسخة الجديدة.','bot');
-    return;
-  }
-
-  const id = String(nextId++);
-  pending[id] = addMessage('كنفكر فالسؤال ديالك... ⏳','bot');
-  sendButton.disabled = true;
-
-  try{
-    window.AndroidAI.ask(text,id);
-  }catch(error){
-    pending[id].textContent = 'وقع مشكل فالاتصال. عاود المحاولة.';
-    delete pending[id];
-    sendButton.disabled = false;
-  }
-}
-
-window.onAIResponse = function(id,answer,isError){
-  if(pending[id]){
-    pending[id].textContent = (isError ? '⚠️ ' : '') + answer;
-    delete pending[id];
-  }
-  sendButton.disabled = false;
-  chat.scrollTop = chat.scrollHeight;
-};
-
-question.addEventListener('keydown',function(e){
-  if(e.key === 'Enter'){
-    e.preventDefault();
-    send();
-  }
-});
-</script>
+    function makeId(){ return String(Date.now()) + '_' + String(Math.floor(Math.random()*100000)); }
+    function loadSessions(){
+      try { sessions = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); if(!Array.isArray(sessions)) sessions = []; }
+      catch(e){ sessions = []; }
+      sessions.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+    }
+    function saveSessions(){
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions.slice(0,40))); }
+      catch(e) { /* storage can be unavailable; chat still works */ }
+    }
+    function activeSession(){ return sessions.find(s=>s.id===activeId) || null; }
+    function renderHistory(){
+      historyEl.innerHTML = '';
+      if(!sessions.length){ const empty=document.createElement('div'); empty.className='section-label'; empty.textContent='ما كايناش محادثات حتى الآن'; historyEl.appendChild(empty); return; }
+      sessions.forEach(s=>{ const b=document.createElement('button'); b.type='button'; b.className='history-item'+(s.id===activeId?' active':''); b.textContent='◷  '+(s.title||'محادثة جديدة'); b.onclick=()=>openChat(s.id); historyEl.appendChild(b); });
+    }
+    function renderWelcome(){
+      chatEl.innerHTML = '';
+      const section=document.createElement('section'); section.className='welcome';
+      section.innerHTML = '<img class="welcome-mark" src="ai-commerce-logo.png" alt="AI COMMERCE"><h1>مرحبا بك في <span>AI COMMERCE</span></h1><p>أنا المساعد الذكي ديالك فالتجارة الإلكترونية. سولني على المنتجات، أفكار المشاريع، تحليل السوق واستراتيجيات البيع.</p><div class="suggestions"><button type="button" onclick="quickAsk(\'عطيني أفكار منتجات رابحة فالمغرب\')">🔥 منتجات رابحة فالمغرب</button><button type="button" onclick="quickAsk(\'كيفاش نبدا التجارة الإلكترونية؟\')">🛒 كيفاش نبدا؟</button><button type="button" onclick="quickAsk(\'كيفاش نحلل منتج قبل ما نشريه؟\')">📊 تحليل منتج</button><button type="button" onclick="quickAsk(\'عطيني نصائح باش نزيد المبيعات\')">💡 نصائح للبيع</button></div>';
+      chatEl.appendChild(section);
+    }
+    function addBubble(text,role,isError){
+      const bubble=document.createElement('div'); bubble.className='msg '+role+(isError?' error':''); bubble.textContent=text; chatEl.appendChild(bubble); chatEl.scrollTop=chatEl.scrollHeight; return bubble;
+    }
+    function renderActive(){
+      chatEl.innerHTML=''; const s=activeSession();
+      if(!s || !s.messages || !s.messages.length){ renderWelcome(); return; }
+      s.messages.forEach(m=>addBubble(m.text,m.role,m.error)); chatEl.scrollTop=chatEl.scrollHeight;
+    }
+    function openChat(id){ activeId=id; renderHistory(); renderActive(); closeMenu(); }
+    function newChat(){ activeId=null; renderHistory(); renderWelcome(); questionEl.value=''; closeMenu(); questionEl.focus(); }
+    function ensureSession(firstText){
+      let s=activeSession();
+      if(!s){ s={id:makeId(),title:firstText.slice(0,34),updatedAt:Date.now(),messages:[]}; sessions.unshift(s); activeId=s.id; }
+      return s;
+    }
+    function quickAsk(text){ questionEl.value=text; sendMessage(); }
+    function sendMessage(){
+      const text=questionEl.value.trim();
+      if(!text || sendButton.disabled) return;
+      const session=ensureSession(text);
+      if(!session.messages.length) session.title=text.slice(0,34);
+      session.messages.push({role:'user',text:text}); session.updatedAt=Date.now(); questionEl.value='';
+      saveSessions(); renderHistory(); renderActive(); closeMenu();
+      if(!window.AndroidAI || typeof window.AndroidAI.ask!=='function'){
+        const errorText='الاتصال بالذكاء الاصطناعي غير متوفر. تأكد من تثبيت نسخة التطبيق التي تحتوي على ربط Gemini.';
+        session.messages.push({role:'bot',text:errorText,error:true}); saveSessions(); renderActive(); return;
+      }
+      const requestId=String(requestCounter++);
+      const bubble=addBubble('كنفكر فالسؤال ديالك... ⏳','bot',false);
+      pending[requestId]={bubble:bubble,chatId:session.id}; sendButton.disabled=true;
+      try { window.AndroidAI.ask(text,requestId); }
+      catch(e){ bubble.textContent='وقع مشكل فالاتصال. عاود المحاولة.'; bubble.classList.add('error'); delete pending[requestId]; sendButton.disabled=false; }
+    }
+    window.onAIResponse=function(requestId,answer,isError){
+      const item=pending[String(requestId)]; if(!item) return;
+      const response=answer || 'ما وصلني حتى جواب.';
+      item.bubble.textContent=(isError?'⚠️ ':'')+response; if(isError) item.bubble.classList.add('error');
+      const session=sessions.find(s=>s.id===item.chatId);
+      if(session){ session.messages.push({role:'bot',text:response,error:!!isError}); session.updatedAt=Date.now(); saveSessions(); renderHistory(); }
+      delete pending[String(requestId)]; sendButton.disabled=false; chatEl.scrollTop=chatEl.scrollHeight;
+    };
+    function toggleMenu(){ document.body.classList.toggle('menu-open'); }
+    function closeMenu(){ document.body.classList.remove('menu-open'); }
+    function openModal(title,text,confirmAction){
+      document.getElementById('modalTitle').textContent=title;
+      document.getElementById('modalText').textContent=text;
+      const confirmButton=document.getElementById('modalConfirm');
+      confirmButton.style.display=confirmAction?'block':'none';
+      confirmButton.onclick=confirmAction || null;
+      document.getElementById('modal').style.display='flex';
+    }
+    function closeModal(){ document.getElementById('modal').style.display='none'; }
+    function showAbout(){ openModal('حول AI COMMERCE','مساعد ذكي للتجارة الإلكترونية، كيساعدك تفكر فالأفكار وتحلل المنتجات. النتائج والأسعار الحية خاصها بحث مباشر ومصادر محدثة.'); closeMenu(); }
+    function showSettings(){ openModal('الإعدادات','سجل المحادثات كيتخزن على هاد الهاتف. الواجهة كتستعمل ربط AndroidAI الموجود فالتطبيق باش توصل لـ Gemini.'); closeMenu(); }
+    function confirmClearHistory(){
+      openModal('مسح سجل المحادثات','واش متأكد بغيتي تمسح جميع المحادثات المحفوظة فهاد الهاتف؟',()=>{ sessions=[]; activeId=null; saveSessions(); renderHistory(); renderWelcome(); closeModal(); }); closeMenu();
+    }
+    questionEl.addEventListener('keydown',event=>{ if(event.key==='Enter'){ event.preventDefault(); sendMessage(); } });
+    loadSessions();
+    if(sessions.length){ activeId=sessions[0].id; renderHistory(); renderActive(); }
+    else { renderHistory(); renderWelcome(); }
+  </script>
 </body>
 </html>
