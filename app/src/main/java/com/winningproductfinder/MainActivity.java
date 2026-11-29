@@ -1,3 +1,4 @@
+
 package com.winningproductfinder;
 
 import android.app.Activity;
@@ -61,7 +62,6 @@ public class MainActivity extends Activity {
                         DebugAppCheckProviderFactory.getInstance()
                 );
 
-        // Gemini with Google Search
         GenerativeModel generativeModel =
                 FirebaseAI.getInstance(
                         GenerativeBackend.googleAI()
@@ -169,30 +169,29 @@ public class MainActivity extends Activity {
 
                             Log.e(
                                     TAG,
-                                    "Gemini / Google Search failed",
+                                    "Gemini connection error",
                                     error
                             );
 
+                            String errorMessage = error.getMessage();
+
+                            if (errorMessage == null ||
+                                    errorMessage.isEmpty()) {
+                                errorMessage =
+                                        error.getClass().getSimpleName();
+                            }
+
                             sendResult(
                                     requestId,
-                                  @Override
-public void onFailure(Throwable error) {
-
-    Log.e(TAG, "Gemini connection error", error);
-
-    String errorMessage = error.getMessage();
-
-    if (errorMessage == null || errorMessage.isEmpty()) {
-        errorMessage = error.getClass().getSimpleName();
-    }
-
-    sendResult(
-            requestId,
-            "تفاصيل الخطأ: " + errorMessage,
-            true,
-            "{}"
-    );
-}
+                                    "تفاصيل الخطأ: " + errorMessage,
+                                    true,
+                                    "{}"
+                            );
+                        }
+                    },
+                    mainExecutor
+            );
+        }
 
         @JavascriptInterface
         public void openSource(String url) {
@@ -228,12 +227,13 @@ public void onFailure(Throwable error) {
         JSONArray searchQueries = new JSONArray();
 
         try {
-List<Candidate> candidates = result.getCandidates();
 
-if (candidates != null && !candidates.isEmpty()) {
+            List<Candidate> candidates = result.getCandidates();
 
-    GroundingMetadata metadata =
-            candidates.get(0).getGroundingMetadata();
+            if (candidates != null && !candidates.isEmpty()) {
+
+                GroundingMetadata metadata =
+                        candidates.get(0).getGroundingMetadata();
 
                 if (metadata != null) {
 
